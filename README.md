@@ -56,6 +56,13 @@ Core 상세 구현과 통합 테스트는 팀 결과물입니다. 위 역할 분
 
 ## 3. 시스템 구성과 데이터 흐름
 
+![BEV-CAM, Pi 5, TOPST AI-G·D3-G 분산 검출, 중앙 경로 판단 및 기록 시스템 구성도](docs/images/system-architecture.png)
+
+팀 전체 결과물의 논리 구성도이며, 개인 수행 범위는 2절을 참고하세요.
+
+<details>
+<summary>상세 데이터 흐름도 (팀 시스템)</summary>
+
 ```mermaid
 flowchart TD
     CAM["BEV-CAM: 상부 영상"] --> PI["Raspberry Pi 5: 프레임 관리"]
@@ -68,6 +75,8 @@ flowchart TD
     CORE -->|"GridState / Protobuf"| NATS["NATS JetStream"]
     NATS --> DB[("TimescaleDB: 팀 기록 시스템")]
 ```
+
+</details>
 
 1. BEV-CAM 원본 JPEG를 두 보드에 전송합니다.
 2. 응답의 프레임 번호(seq), JPEG CRC-32, 데이터 형식을 확인합니다.
